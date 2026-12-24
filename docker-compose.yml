@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: tena-pg
+    environment:
+      POSTGRES_USER: tena
+      POSTGRES_PASSWORD: tena
+      POSTGRES_DB: tena
+    ports:
+      - "5433:5432"
+    volumes:
+      - tena_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tena -d tena"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tena_pg:
