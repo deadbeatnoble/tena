@@ -1,2 +1,0 @@
-﻿provider=ollama embed=ollama model=nomic-embed-text
-database=neon
