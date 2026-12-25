@@ -11,7 +11,7 @@ const sans = Schibsted_Grotesk({
 export const metadata: Metadata = {
   title: "Tena — Cited answers from public health guidelines",
   description:
-    "Ask questions about published WHO child-health guidelines and see the supporting passages.",
+    "Ask questions about published WHO guidelines and see the supporting passages.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

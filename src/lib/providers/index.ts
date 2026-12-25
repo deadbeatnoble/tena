@@ -81,9 +81,28 @@ async function openaiEmbed(texts: string[], signal: AbortSignal): Promise<number
 
 async function ollamaEmbed(texts: string[], signal: AbortSignal): Promise<number[][]> {
   const config = getConfig();
+  const response = await fetch(`${config.ollamaBaseUrl}/api/embed`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: config.embeddingModel,
+      input: texts,
+      keep_alive: "10m",
+    }),
+    signal,
+  });
+  if (response.ok) {
+    const body = (await response.json()) as { embeddings?: number[][] };
+    const embeddings = body.embeddings ?? [];
+    if (embeddings.length !== texts.length) {
+      throw new ProviderError("Ollama embeddings count mismatch");
+    }
+    return embeddings.map((embedding) => normalize(embedding, config.embeddingDimensions));
+  }
+
   const results: number[][] = [];
   for (const text of texts) {
-    const response = await fetch(`${config.ollamaBaseUrl}/api/embeddings`, {
+    const fallback = await fetch(`${config.ollamaBaseUrl}/api/embeddings`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -93,8 +112,8 @@ async function ollamaEmbed(texts: string[], signal: AbortSignal): Promise<number
       }),
       signal,
     });
-    if (!response.ok) throw new ProviderError(`Ollama embeddings failed (${response.status})`);
-    const body = (await response.json()) as { embedding: number[] };
+    if (!fallback.ok) throw new ProviderError(`Ollama embeddings failed (${fallback.status})`);
+    const body = (await fallback.json()) as { embedding: number[] };
     results.push(normalize(body.embedding, config.embeddingDimensions));
   }
   return results;

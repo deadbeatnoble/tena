@@ -26,10 +26,11 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
       if (reduced) return;
       const header = headerPx();
       const view = Math.max(window.innerHeight - header, 1);
+      const last = sections[sections.length - 1];
       for (const section of sections) {
         const top = section.offsetTop - scrollY;
         const enter = clamp((header + view - top) / view);
-        const leave = clamp((header - top) / view);
+        const leave = section === last ? 0 : clamp((header - top) / view);
         section.style.setProperty("--enter", enter.toFixed(3));
         section.style.setProperty("--leave", leave.toFixed(3));
       }
@@ -139,11 +140,33 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
       if (index >= 0) goToIndex(index);
     };
 
+    const lastIndex = () => sections.length - 1;
+
+    const lastSectionTop = () => sectionTop(sections[lastIndex()]);
+
+    const lastSectionEnd = () => {
+      const last = sections[lastIndex()];
+      return Math.max(0, last.offsetTop + last.offsetHeight - window.innerHeight);
+    };
+
+    const onLastSection = () => nearestIndex() === lastIndex();
+
     const onWheel = (event: WheelEvent) => {
       if (reduced) return;
       if (Math.abs(event.deltaY) < 10) return;
+      if (turning) {
+        event.preventDefault();
+        return;
+      }
+      if (onLastSection()) {
+        const goingDown = event.deltaY > 0;
+        if (goingDown && window.scrollY < lastSectionEnd() - 2) return;
+        if (!goingDown && window.scrollY > lastSectionTop() + 2) return;
+        event.preventDefault();
+        if (!goingDown) goToIndex(lastIndex() - 1);
+        return;
+      }
       event.preventDefault();
-      if (turning) return;
       const next = nearestIndex() + (event.deltaY > 0 ? 1 : -1);
       if (next < 0 || next >= sections.length) return;
       goToIndex(next);
@@ -157,8 +180,26 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
       const down = event.key === "ArrowDown" || event.key === "PageDown";
       const up = event.key === "ArrowUp" || event.key === "PageUp";
       if (!down && !up) return;
+      if (turning) {
+        event.preventDefault();
+        return;
+      }
+      if (onLastSection()) {
+        if (down && window.scrollY < lastSectionEnd() - 2) {
+          event.preventDefault();
+          window.scrollBy(0, Math.round(window.innerHeight * 0.72));
+          return;
+        }
+        if (up && window.scrollY > lastSectionTop() + 2) {
+          event.preventDefault();
+          window.scrollBy(0, -Math.round(window.innerHeight * 0.72));
+          return;
+        }
+        event.preventDefault();
+        if (up) goToIndex(lastIndex() - 1);
+        return;
+      }
       event.preventDefault();
-      if (turning) return;
       const next = nearestIndex() + (down ? 1 : -1);
       if (next < 0 || next >= sections.length) return;
       goToIndex(next);

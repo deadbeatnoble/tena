@@ -175,6 +175,7 @@ export async function retrievePassages(query: string): Promise<RetrievedPassage[
     .map(({ coverage, rare, window, heading, ...passage }) => passage);
   const expanded = await expandSamePageFromStore(top, config.retrievalTopK + 3);
   if (!/\bfeed(ing)?\b/i.test(query)) return expanded;
+  if (/\bcomplementary feeding\b|\b6[-–]23 months\b/i.test(query)) return expanded;
   if (expanded.some((passage) => /feeding recommendations|exclusively breastfeed the young infant/i.test(passage.content))) {
     return expanded;
   }
@@ -240,6 +241,18 @@ function buildTsQuery(query: string): string | null {
 
 function preferredSourceSlug(query: string): string | null {
   const value = query.toLowerCase();
+  if (/\bmalaria\b/.test(value)) {
+    return "who-malaria-guidelines-2026";
+  }
+  if (/\bcomplementary feeding\b|\b6[-–]23 months\b/.test(value)) {
+    return "who-complementary-feeding-2023";
+  }
+  if (/\bpositive postnatal\b|\bpostnatal experience\b/.test(value)) {
+    return "who-positive-postnatal-2022";
+  }
+  if (/\bmaternal health\b|\bantenatal\b|\bchildbirth\b|\bpregnan/.test(value)) {
+    return "who-maternal-health-2025";
+  }
   if (/\byoung[- ]infant\b|\bup to 2 months\b/.test(value)) {
     return "who-sick-young-infant-2019";
   }

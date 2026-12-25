@@ -43,6 +43,10 @@ Only documents whose reuse license was verified are ingested:
 
 - WHO/UNICEF, *Caring for the sick child in the community*, 2020, CC BY-NC-SA 3.0 IGO
 - WHO, *IMCI chart booklet: sick young infant aged up to 2 months*, 2019, CC BY-NC-SA 3.0 IGO
+- WHO, *WHO recommendations on maternal health*, second edition, 2025, CC BY-NC-SA 3.0 IGO
+- WHO, *WHO recommendations on maternal and newborn care for a positive postnatal experience*, 2022, CC BY-NC-SA 3.0 IGO
+- WHO, *Guideline for complementary feeding of infants and young children 6–23 months of age*, 2023, CC BY-NC-SA 3.0 IGO
+- WHO, *WHO guidelines for malaria*, 10 September 2026, CC BY-NC-SA 3.0 IGO
 
 HEAT modules and Ethiopian Ministry of Health PDFs are excluded until each file’s license is unambiguous.
 

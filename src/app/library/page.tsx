@@ -35,7 +35,7 @@ export default async function LibraryPage() {
           Guideline library
         </h1>
         <p className="mt-3 max-w-2xl text-[var(--muted)]">
-          Two published WHO chart booklets.
+          Published WHO guidelines with verified reuse licenses.
         </p>
         {error ? (
           <p className="mt-6 text-[var(--danger)]" role="alert">

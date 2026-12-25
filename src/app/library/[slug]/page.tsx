@@ -75,6 +75,11 @@ export default async function SourcePage({
         <h2 className="mt-12 font-[family-name:var(--font-display)] text-3xl tracking-[-0.03em]">
           Sample passages
         </h2>
+        {excerpts.length === 0 ? (
+          <p className="mt-6 text-[var(--muted)]">
+            This document is in the library. Sample passages appear after ingest finishes.
+          </p>
+        ) : null}
         <div className="mt-6 space-y-5">
           {excerpts.map((excerpt) => (
             <section key={excerpt.id} className="grid gap-3 md:grid-cols-[5.5rem_minmax(0,1fr)]">

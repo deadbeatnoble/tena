@@ -73,6 +73,14 @@ html:has(.home-snap) {
   --leave: 0;
 }
 
+.home-section-library {
+  height: auto;
+  justify-content: flex-start;
+  overflow: visible;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
 .home-section-stage {
   transform: translateY(calc((1 - var(--enter)) * 48px + var(--leave) * -36px))
     scale(calc(0.96 + (var(--enter) * 0.04) - (var(--leave) * 0.04)));

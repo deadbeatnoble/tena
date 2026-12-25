@@ -48,6 +48,71 @@ export const APPROVED_CORPUS: CorpusDocument[] = [
     requiredPhrases: ["CC BY-NC-SA 3.0 IGO"],
     rejectedPhrases: [],
   },
+  {
+    slug: "who-maternal-health-2025",
+    title:
+      "WHO recommendations on maternal health: guidelines approved by the WHO Guidelines Review Committee, second edition",
+    issuer: "World Health Organization",
+    year: 2025,
+    version: "ISBN 978-92-4-008059-1",
+    license: "CC BY-NC-SA 3.0 IGO",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+    sourceUrl: "https://www.who.int/publications/i/item/9789240080591",
+    downloadUrl:
+      "https://iris.who.int/server/api/core/bitstreams/12fdb499-733d-4614-aafc-88dcbbb3c829/content",
+    attribution:
+      "WHO recommendations on maternal health: guidelines approved by the WHO Guidelines Review Committee, second edition. Geneva: World Health Organization; 2025. Licence: CC BY-NC-SA 3.0 IGO.",
+    requiredPhrases: ["CC BY-NC-SA 3.0 IGO"],
+    rejectedPhrases: [],
+  },
+  {
+    slug: "who-positive-postnatal-2022",
+    title: "WHO recommendations on maternal and newborn care for a positive postnatal experience",
+    issuer: "World Health Organization",
+    year: 2022,
+    version: "ISBN 978-92-4-004598-9",
+    license: "CC BY-NC-SA 3.0 IGO",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+    sourceUrl: "https://www.who.int/publications/i/item/9789240045989",
+    downloadUrl:
+      "https://iris.who.int/server/api/core/bitstreams/73dec697-c033-449c-8323-1cd04a8d8f20/content",
+    attribution:
+      "WHO recommendations on maternal and newborn care for a positive postnatal experience. Geneva: World Health Organization; 2022. Licence: CC BY-NC-SA 3.0 IGO.",
+    requiredPhrases: ["CC BY-NC-SA 3.0 IGO"],
+    rejectedPhrases: [],
+  },
+  {
+    slug: "who-complementary-feeding-2023",
+    title: "WHO Guideline for complementary feeding of infants and young children 6–23 months of age",
+    issuer: "World Health Organization",
+    year: 2023,
+    version: "ISBN 978-92-4-008186-4",
+    license: "CC BY-NC-SA 3.0 IGO",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+    sourceUrl: "https://www.who.int/publications/i/item/9789240081864",
+    downloadUrl:
+      "https://iris.who.int/server/api/core/bitstreams/5abca011-4db2-4cf1-b959-45b756f7b600/content",
+    attribution:
+      "WHO Guideline for complementary feeding of infants and young children 6–23 months of age. Geneva: World Health Organization; 2023. Licence: CC BY-NC-SA 3.0 IGO.",
+    requiredPhrases: ["CC BY-NC-SA 3.0 IGO"],
+    rejectedPhrases: [],
+  },
+  {
+    slug: "who-malaria-guidelines-2026",
+    title: "WHO guidelines for malaria, 10 September 2026",
+    issuer: "World Health Organization",
+    year: 2026,
+    version: "10 September 2026 · DOI 10.2471/B09879",
+    license: "CC BY-NC-SA 3.0 IGO",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+    sourceUrl: "https://www.who.int/publications/i/item/guidelines-for-malaria",
+    downloadUrl:
+      "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+    attribution:
+      "WHO guidelines for malaria, 10 September 2026. Geneva: World Health Organization; 2026. Licence: CC BY-NC-SA 3.0 IGO.",
+    requiredPhrases: ["CC BY-NC-SA 3.0 IGO"],
+    rejectedPhrases: [],
+  },
 ];
 
 export const SAMPLE_QUESTIONS = [

@@ -297,7 +297,7 @@ export function ChatApp({ initialQuestion = "" }: { initialQuestion?: string }) 
                 Ask what the guidelines say.
               </p>
               <p className="mt-3 max-w-xl text-[var(--muted)]">
-                Tena answers from the approved chart booklets and shows the passages behind each reply.
+                Tena answers from the approved guideline library and shows the passages behind each reply.
               </p>
               <div className="surface-card mt-6 divide-y divide-[var(--line)] border border-[var(--line)] bg-[var(--card)] p-2">
                 {SAMPLE_QUESTIONS.map((question) => (
@@ -406,7 +406,7 @@ export function ChatApp({ initialQuestion = "" }: { initialQuestion?: string }) 
                   }
                 }}
                 rows={2}
-                placeholder="Ask about the chart booklets."
+                placeholder="Ask about the approved guidelines."
                 className="min-h-12 flex-1 resize-none bg-transparent px-2 py-2 outline-none"
               />
               <button type="submit" disabled={pending} className="btn btn-primary shrink-0">

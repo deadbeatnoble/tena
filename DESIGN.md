@@ -27,7 +27,7 @@ Two facing chart plates with a gutter, chart rules, and a saffron citation tab. 
 ## Layout
 
 - Every route uses the same mist header. Navigation is Home, Library, About, and Ask a question. The header stays pinned while the page scrolls.
-- The homepage is a sequence of full-screen sections. One section fills the first view; scrolling moves to the next section.
+- The homepage is a sequence of full-screen sections. One section fills the first view; scrolling moves to the next section. The last library section can grow past one screen so every guideline stays reachable.
 - Ask uses a conversation column, evidence rail on desktop, and a sheet on smaller screens.
 - Library documents read as catalog plates with a year spine.
 

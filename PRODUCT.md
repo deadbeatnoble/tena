@@ -8,15 +8,15 @@ web
 
 ## Users
 
-People who need to check what published WHO child-health chart booklets say: students, educators, and other readers using Tena for educational lookup. They are not using Tena to diagnose, treat, or decide care for a person. (Audience inferred from the product brief, safety docs, and current routes.)
+People who need to check what published WHO guidelines say: students, educators, and other readers using Tena for educational lookup. They are not using Tena to diagnose, treat, or decide care for a person. (Audience inferred from the product brief, safety docs, and current routes.)
 
 ## Product Purpose
 
-Tena answers educational questions from a small library of license-cleared WHO chart booklets and keeps grounded replies tied to the supporting passages. Success is a readable answer whose citations open the actual source excerpt, page, issuer, and license.
+Tena answers educational questions from a small library of license-cleared WHO guidelines and keeps grounded replies tied to the supporting passages. Success is a readable answer whose citations open the actual source excerpt, page, issuer, and license.
 
 ## Positioning
 
-Tena is a cited guideline reader, not a general chatbot and not a clinical decision tool. Neighboring products can generate health text; Tena’s distinguishing mechanism is retrieval from two approved chart booklets plus visible passage-level evidence.
+Tena is a cited guideline reader, not a general chatbot and not a clinical decision tool. Neighboring products can generate health text; Tena’s distinguishing mechanism is retrieval from the approved WHO guideline library plus visible passage-level evidence.
 
 ## Operating Context
 
@@ -24,7 +24,7 @@ Readers move among Home, Ask, Library, source pages, and About. Ask is a convers
 
 ## Capabilities and Constraints
 
-- Educational RAG over two approved WHO chart booklets, both CC BY-NC-SA 3.0 IGO.
+- Educational RAG over the approved WHO guideline library, all CC BY-NC-SA 3.0 IGO.
 - Streaming chat, conversation resume, citation objects, evidence panel, library, and source excerpts.
 - Refuses personal health information, individual clinical requests, and out-of-scope questions.
 - Rate limiting, PHI clearing, and source licensing must remain intact.

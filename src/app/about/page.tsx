@@ -9,8 +9,8 @@ export default function AboutPage() {
           About Tena
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-7 text-[var(--muted)]">
-          Tena answers questions from published WHO child-health guidelines and shows the passages
-          behind each grounded reply.
+          Tena answers questions from published WHO guidelines and shows the passages behind each
+          grounded reply.
         </p>
         <p className="mt-3 max-w-2xl leading-7 text-[var(--muted)]">
           It is independent and is not affiliated with WHO, UNICEF, the Ethiopian Ministry of Health, or
